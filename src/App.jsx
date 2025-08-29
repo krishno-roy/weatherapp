@@ -7,11 +7,10 @@ export default function PurchaseForm() {
     itemName: "",
     quantity: "",
     unit: "pcs",
-    singlePrice: "",
-    totalPrice: "",
-    location: "",
-    storeName: "",
-    phone: "",
+    senderName: "",
+    receiverName: "",
+    purpose: "",
+    remarks: "",
   });
 
   const [records, setRecords] = useState([]);
@@ -19,19 +18,11 @@ export default function PurchaseForm() {
   const [isLoading, setIsLoading] = useState(false);
 
   const SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbymZ5eXUTVBjNTqh3UExREMDi3kACRUYE7wkUYHO0-Zox76wYjm8c2OQwUu6mx5gmMbKw/exec";
+    "https://script.google.com/macros/s/AKfycbzcYzv5zL__KNhgJVR46hzjI--IDkDUVkISwEAImRHOYJznJTWQsBUFJ1zELBth0AM/exec";
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    const updatedForm = { ...form, [name]: value };
-
-    if (name === "quantity" || name === "singlePrice") {
-      const qty = Number(updatedForm.quantity) || 0;
-      const price = Number(updatedForm.singlePrice) || 0;
-      updatedForm.totalPrice = qty * price;
-    }
-
-    setForm(updatedForm);
+    setForm({ ...form, [name]: value });
   };
 
   const handleSubmit = async (e) => {
@@ -43,21 +34,17 @@ export default function PurchaseForm() {
         method: "POST",
         body: JSON.stringify(form),
       });
-
-      alert("✅Data saved!");
-
+      alert("✅ Data saved!");
       setForm({
         date: "",
         itemName: "",
         quantity: "",
         unit: "pcs",
-        singlePrice: "",
-        totalPrice: "",
-        location: "",
-        storeName: "",
-        phone: "",
+        senderName: "",
+        receiverName: "",
+        purpose: "",
+        remarks: "",
       });
-
       fetchData();
     } catch (error) {
       console.error("Error submitting data:", error);
@@ -70,7 +57,6 @@ export default function PurchaseForm() {
   const fetchData = async (searchText = "") => {
     setIsLoading(true);
     try {
-      // Add search parameter to the URL if search text exists
       const url = searchText
         ? `${SCRIPT_URL}?search=${encodeURIComponent(searchText)}`
         : SCRIPT_URL;
@@ -98,10 +84,10 @@ export default function PurchaseForm() {
 
   return (
     <div className="min-h-screen bg-black text-white p-4 md:p-6">
-      <div className="max-w-6xl mx-auto">
-        <img src={LogoImage} alt="" className="mx-auto h-30 w-100"/>
-        <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center text-blue-400">
-          PW Product Purchase Form
+      <div className="max-w-4xl mx-auto">
+        <img src={LogoImage} alt="" className="mx-auto h-30 w-100" />
+        <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center text-blue-400 pt-10">
+          PW Everyday Product Distribution List
         </h2>
 
         {/* Form */}
@@ -150,40 +136,32 @@ export default function PurchaseForm() {
             </select>
           </div>
           <input
-            name="singlePrice"
-            type="number"
-            placeholder="Single Price"
-            value={form.singlePrice}
+            name="senderName"
+            placeholder="Sender Name"
+            value={form.senderName}
             onChange={handleChange}
             className="p-3 border border-gray-700 rounded bg-gray-800 text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             required
           />
           <input
-            name="totalPrice"
-            type="number"
-            placeholder="Total Price"
-            value={form.totalPrice}
-            readOnly
-            className="p-3 border border-gray-700 rounded bg-gray-700 text-white"
+            name="receiverName"
+            placeholder="Receiver Name"
+            value={form.receiverName}
+            onChange={handleChange}
+            className="p-3 border border-gray-700 rounded bg-gray-800 text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            required
           />
           <input
-            name="location"
-            placeholder="Location"
-            value={form.location}
+            name="purpose"
+            placeholder="Purpose"
+            value={form.purpose}
             onChange={handleChange}
             className="p-3 border border-gray-700 rounded bg-gray-800 text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           />
           <input
-            name="storeName"
-            placeholder="Store Name"
-            value={form.storeName}
-            onChange={handleChange}
-            className="p-3 border border-gray-700 rounded bg-gray-800 text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-          />
-          <input
-            name="phone"
-            placeholder="Phone"
-            value={form.phone}
+            name="remarks"
+            placeholder="Remarks"
+            value={form.remarks}
             onChange={handleChange}
             className="p-3 border border-gray-700 rounded bg-gray-800 text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           />
@@ -196,11 +174,6 @@ export default function PurchaseForm() {
             {isLoading ? "Saving..." : "Save"}
           </button>
         </form>
-
-       
-       
-
-       
       </div>
     </div>
   );
