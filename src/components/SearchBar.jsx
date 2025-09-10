@@ -8,12 +8,12 @@ export default function SearchBar({ city, setCity, fetchWeather }) {
         onChange={(e) => setCity(e.target.value)}
         onKeyDown={(e) => e.key === "Enter" && fetchWeather()}
         className="flex-1 px-4 py-3 rounded-xl border border-gray-300 
-                   focus:outline-none focus:ring-2 focus:ring-indigo-400 text-gray-700"
+                   focus:outline-none focus:ring-2  text-white"
       />
       <button
         onClick={fetchWeather}
-        className="px-5 py-3 bg-indigo-500 text-white font-semibold 
-                   rounded-xl shadow hover:bg-indigo-600 transition"
+        className="px-5 py-3 bg-zinc-700 text-white font-semibold 
+                   rounded-xl shadow hover:bg-black transition"
       >
         Go
       </button>
